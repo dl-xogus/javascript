@@ -1,0 +1,59 @@
+body {
+    background-color: #1f1f1f;
+    color: white;
+}
+
+article {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.trigger-menu > button.active {
+    background-color: blue;
+    color: white;
+}
+.trigger-menu > nav {
+    position: fixed;
+    padding: 50px;
+    right: 0; top: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(0, 0, 255, 0.2);
+    height: 100%;
+    /* display: none; */
+    transition: 0.5s;
+    transform: translateX(100%);
+}
+.trigger-menu > nav.active {    /* nav.active : nav태그의 active클래스를 특정 함 (다른 .active, nav는 적용x) */
+    /* display: flex;              nav가 이미 flex이기 때문에 다시 나타날때도 flex로 해줌 */
+    transform: translateX(0);
+}
+
+.tab .tab-head button.active {
+    background-color: red;
+    color: white;
+}
+
+.tab .tab-body p {display: none;}
+.tab .tab-body p.active {display: block;}
+
+.toggle-button > button {
+    font-weight: bold;
+}
+.toggle-button .active {
+    background-color: greenyellow;
+    width: 45px;
+}
+
+.hp > div {
+    background-color: gray;
+}
+.hp > div > p {
+    background-color: red;
+    width: 0%;
+    text-align: center;
+    transition: 0.5s;
+}

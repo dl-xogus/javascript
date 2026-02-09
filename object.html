@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ========== 제목 + 내용 ========== -->
+    <script>
+        let data = { "name": "홍길동", "age": 400 };
+        console.log(data.name);
+
+        let data2 = [
+            { "name": "짱구", "age": 10 },
+            { "name": "철수", "age": 20 },
+            { "name": "훈이", "age": 30 },
+            { "name": "맹구", "age": 40 },
+            { "name": "유리", "age": 50 }
+        ];
+        console.log(data2[2].name);
+
+        let data3 = {
+            "type": "json",
+            "subject": "영화",
+            "contents": [
+                { "title": "슈퍼맨1", "date": "2026-02-06" },
+                { "title": "슈퍼맨2", "date": "2026-02-07" },
+                { "title": "슈퍼맨3", "date": "2026-02-08" }
+            ],
+            "결과값": 5000
+        };
+        console.log(data3.contents);
+        console.log(data3.contents[1].date);
+
+        document.body.style.backgroundColor = '#1a1a1a';
+        document.documentElement.style.backgroundColor = '#1a1a1a';     // documentElement : <html> 태그를 의미함
+
+        let tag = '';
+        data3.contents.forEach(function (obj, i) {
+            tag += `<div class="item">
+                        <b>${obj.title}</b>
+                        <p>${obj.date}</p>
+                    </div>`;
+        });
+        document.body.innerHTML = tag;
+
+        const el_item = document.querySelectorAll('.item');
+
+        el_item.forEach(function (item, i) {
+            item.addEventListener('click', function () {
+                alert(data3.contents[i].title);
+            });
+        });
+
+    </script>
+
+    <!-- ========== 리스트 ========== -->
+    <article>
+        <h2>리스트</h2>
+        <ul class="list"></ul>
+
+        <style>
+            .list {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .list img {
+                width: 200px;
+            }
+        </style>
+    </article>
+
+    <script>
+        let data4 = [
+            { photo: './image/img_main-portfolio6.jpg', title: '이미지1' },
+            { photo: './image/img_main-portfolio5.jpg', title: '이미지2' },
+            { photo: './image/img_main-portfolio4.jpg', title: '이미지3' },
+            { photo: './image/img_main-portfolio3.jpg', title: '이미지4' },
+            { photo: './image/img_main-portfolio2.jpg', title: '이미지5' },
+            { photo: './image/img_main-portfolio1.jpg', title: '이미지6' },
+        ];
+
+        const el_list = document.querySelector('.list');
+
+        data4.forEach(function (obj, i) {               // data의 갯수 만큼 반복해서 출력
+            el_list.innerHTML +=
+                `<li>
+                    <p><img src="${data4[i].photo}" alt=""></p>
+                    <b>${data4[i].title}</b>
+                </li>`;
+        });
+    </script>
+
+    <!-- ========== 리스트 JSON ========== -->
+    <article>
+        <h2>리스트 JSON</h2>
+        <ul class="list-json"></ul>
+        <!-- <li>
+                <p><img src="./image/img_main-portfolio6.jpg" alt=""></p>
+                <b>제목</b>
+            </li> -->
+
+        <style>
+            .list-json {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .list-json img {
+                width: 200px;
+            }
+        </style>
+    </article>
+
+    <script>
+        const el_listJson = document.querySelector('.list-json');
+
+        // async : Promise 함수 선언 (Promise : "나중에 결과를 줄게"라고 약속하는 객체)
+        // await : Promise 결과 나올 때까지 기다림
+        let dataFetch = async function () {
+            let res = await fetch('./data.json');       // fetch('경로') : 네트워크를 통해 서버에 데이터를 요청하고 응답을 받아옴(비동기 내장 함수)
+            let data = await res.json();                // 변수.json() : json형태의 data를 실제 객체로 변환
+            let = tagPhoto = '';
+
+            data.forEach(function (obj, i) {
+                tagPhoto +=
+                    `<li>
+                        <p><img src="${obj.photo}"></p>
+                        <b>${obj.title}</b>
+                    </li>`;
+            });
+            el_listJson.innerHTML = tagPhoto;
+        }
+
+        dataFetch();
+    </script>
+
+    <!-- ========== data json ========== -->
+    <article class="posts">
+        <h2>data json</h2>
+        <ul>
+            <!-- <li>
+                <p>제목</p>
+                <div class="active">내용</div>
+            </li> -->
+        </ul>
+
+        <style>
+            .posts {
+                width: 50%;
+                margin: 100px auto;
+            }
+
+            .posts ul {
+                margin: 0;
+                list-style: none;
+                padding: 0;
+            }
+
+            .posts li {
+                padding: 10px 0;
+                border-top: 1px solid white;
+            }
+
+            .posts div {
+                background-color: gray;
+                padding: 10px;
+                display: none;
+            }
+
+            .posts li.active div {
+                display: block;
+            }
+        </style>
+    </article>
+
+    <script>
+        let postsFun = async function () {
+            let res = await fetch('https://jsonplaceholder.typicode.com/posts');
+            let data = await res.json();
+
+            const el_posts = document.querySelector('.posts ul');
+
+            data.forEach(function (obj, i) {
+                el_posts.innerHTML +=
+                    `<li>
+                        <p>${obj.title}</p>
+                        <div>${obj.body}</div>
+                    </li>`;
+            });
+
+            const el_post = document.querySelectorAll('.posts li');
+
+            data.forEach(function (post, i) {
+                el_post[i].addEventListener('click', function () {
+                    let contains = el_post[i].classList.contains('active');
+
+                    data.forEach(function (re, j) {
+                        el_post[j].classList.remove('active');
+                    });
+
+                    if (contains == 0) {
+                        el_post[i].classList.add('active');
+                    }
+                });
+            });
+        };
+
+        postsFun();
+    </script>
+
+    <!-- ========== data json 2 ========== -->
+    <article class="posts">
+        <h2>data json 2</h2>
+        <div class="tab" style="display: block;">
+            <!-- data-이름="" : 사용자가 임의로 지정할 수 있는 속성 -->
+            <button data-name="design" data-num="0">design</button>          <!-- 사용자 속성을 여러번도 넣을 수 있음 -->
+            <button data-name="UI/UX">ui/ux</button>
+            <button data-name="naver">naver 추천 상품</button>
+            <ul>
+                <!-- <li>딸기우유 / 2026-02-08</li> -->
+            </ul>
+        </div>
+    </article>
+
+    <script>
+        let dataFun = async function () {
+            let res = await fetch('./data2.json');
+            let data = await res.json();
+
+            const el_tabTxt = document.querySelector('.tab ul');
+            const el_tabBtn = document.querySelectorAll('.tab button');
+
+            el_tabBtn.forEach(function (btn, i) {
+                btn.addEventListener('click', function () {
+                    el_tabTxt.innerHTML = '';
+
+                    if (btn.dataset.name !== 'naver') {
+                        data.project[btn.dataset.name].forEach(function (obj, j) {          // 셀렉터명.dataset.지정한이름 : 사용자 속성 값 불러옴
+                            el_tabTxt.innerHTML += `<li>${obj.title} / ${obj.date}</li>`;
+                        });
+                    }
+                    else {
+                        data.project[btn.dataset.name].forEach(function (obj, j) {
+                            el_tabTxt.innerHTML += 
+                            `<li>
+                                ${obj.title}<br>
+                                <u>${obj.price}</u><br>
+                                <b>${obj.sale}</b><br>
+                                <b>평점:${obj.rating}</b><br>
+                                <b>리뷰:${obj.review_count}</b>
+                            </li>`;
+                        });
+                    }
+
+                });
+            });
+            el_tabBtn[0].click();       // 셀렉터명[n].click() : n번째 셀렉터명에 해당하는 태그 강제 클릭
+        };
+
+        dataFun();
+    </script>
+
+
+</body>
+
+</html>

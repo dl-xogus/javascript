@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <!-- ========== 버거메뉴 ========== -->
+    <article>
+        <h2>버거메뉴(classList.toggle)</h2>
+        <div class="trigger-menu">
+            <button>버거메뉴</button>
+            <nav>
+                <a href="#">menu 01</a>
+                <a href="#">menu 02</a>
+                <a href="#">menu 03</a>
+            </nav>
+        </div>
+    </article>
+
+    <script>
+        /* 클릭 이벤트 */
+        const el_triggerButton = document.querySelector('.trigger-menu button');
+
+        /* 클래스 active를 넣어서 화면에 나타나게 함 */
+        const el_triggerNav = document.querySelector('.trigger-menu nav');
+
+        el_triggerButton.addEventListener('click', function () {
+            el_triggerButton.classList.toggle('active');
+            el_triggerNav.classList.toggle('active');
+        });
+
+
+
+    </script>
+
+    <!-- ========== 탭 ========== -->
+    <article>
+        <h2>탭(classList.add)</h2>
+        <div class="tab">
+            <p class="tab-head">
+                <button>tab 1</button>
+                <button>tab 2</button>
+            </p>
+
+            <div class="tab-body">
+                <p>tab1 내용</p>
+                <p>tab2 내용</p>
+            </div>
+        </div>
+    </article>
+
+    <script>
+        const el_tabHead = document.querySelectorAll('.tab-head > button');
+        const el_tabBody = document.querySelectorAll('.tab-body > p');
+
+        el_tabHead.forEach(function (button, i) {
+
+            button.addEventListener('click', function () {
+
+                el_tabHead.forEach(function (btn, j) {
+                    el_tabHead[j].classList.remove('active');
+                    el_tabBody[j].classList.remove('active');
+                });
+                el_tabHead[i].classList.add('active');
+                el_tabBody[i].classList.add('active');
+            });
+
+        });
+
+        /*
+        for (let i = 0; i < 2; i++) {
+            el_tabBtn[i].addEventListener('click', function () {
+                for (let j = 0; j < 2; j++) {
+                    el_tabBtn[j].classList.remove('active');
+                    el_tabText[j].classList.remove('active');
+                }
+                el_tabBtn[i].classList.add('active');
+                el_tabText[i].classList.add('active');
+            });
+        }
+        */
+    </script>
+
+    <!-- ========== 토글버튼 ========== -->
+    <article>
+        <h2>토글버튼</h2>
+        <div class="toggle-button">
+            <button>OFF</button>
+            <button>OFF</button>
+            <button>OFF</button>
+        </div>
+
+    </article>
+
+    <script>
+        const el_toggleButton = document.querySelectorAll('.toggle-button > button');
+
+        el_toggleButton.forEach(function (btn, i) {
+            btn.addEventListener('click', function () {
+                btn.classList.toggle('active');
+                btn.innerText = btn.classList.contains('active') ? 'ON' : 'OFF';
+                /*
+                if (btn.classList.contains('active')) {
+                    btn.innerText = 'ON';
+                } else {
+                    btn.innerText = 'OFF';
+                }
+                */
+            });
+        });
+    </script>
+
+    <!-- ========== 증감/감소 ========== -->
+    <article>
+        <h2>증감/감소</h2>
+        <div class="count">
+            <button>-</button>
+            <span>0</span>
+            <button>+</button>
+        </div>
+    </article>
+
+    <script>
+        const el_countButton = document.querySelectorAll('.count > button');
+        const el_countNum = document.querySelector('.count > span');
+
+        let count = 0;
+
+        el_countButton[0].addEventListener('click', function () {
+            if (count > 0) {
+                count -= 2;
+                el_countNum.innerText = count;
+
+                el_countNum.style.color = 'white';      // - 버튼은 10이라는 숫자가 나올수 없기 때문에 조건을 안달아 됨
+            }
+        });
+        el_countButton[1].addEventListener('click', function () {
+            if (count < 10) {
+                count += 2;
+                el_countNum.innerText = count;
+
+                if (count == 10) {
+                    el_countNum.style.color = 'red';
+                }
+            }
+        });
+    </script>
+
+    <!-- ========== 체력게이지 ========== -->
+    <article>
+        <h2>체력 게이지</h2>
+        <div class="hp">
+            <div>
+                <p>0%</p>
+            </div>
+            <button>데미지</button>
+            <button>회복</button>
+        </div>
+    </article>
+
+    <script>
+        const el_hpButton = document.querySelectorAll('.hp > button');
+        const el_bar = document.querySelector('.hp > div > p');
+        let hp = 0;
+
+        el_hpButton[0].addEventListener('click', function() {
+            if (hp > 0) {
+                el_bar.style = 'background-color: red;';
+                hp -= 10;
+                el_bar.innerText = hp + '%';
+                el_bar.style.width = hp + '%';
+            }
+        });
+        el_hpButton[1].addEventListener('click', function() {
+            if (hp < 100) {
+                hp += 10;
+                el_bar.innerText = hp + '%';
+                el_bar.style.width = hp + '%';
+            }
+            if (hp == 100) {
+                el_bar.style = 'background-color: yellowgreen; width: 100%;';
+            }
+        });
+    </script>
+
+    <!-- ========== 레벨업 ========== -->
+    <article>
+        <h2>레벨 업</h2>
+        <div class="level">
+            <p>경험치 0%</p>
+            <button>경험치 10% 증가</button>
+            <p>레벨 1</p>
+        </div>
+    </article>
+
+    <script>
+        const el_p = document.querySelectorAll('.level p')
+        const el_btn = document.querySelector('.level button')
+        let exp = 0;
+        let lv = 1;
+
+        el_btn.addEventListener('click', function() {
+            if (exp !== 100) {
+                exp += 10;
+
+                if (exp % 20 == 0) {
+                    ++lv;
+                }
+                
+                el_p[0].innerText = `경험치 ${exp}%`;
+                el_p[1].innerText = `레벨 ${lv}`;
+            }
+        });
+    </script>
+</body>
+
+</html>

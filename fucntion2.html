@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: white;
+            margin: 0;
+        }
+
+        article {
+            border-bottom: 1px solid white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .color {
+            width: 200px;
+            height: 200px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ========== 랜덤 숫자 ========== -->
+    <article>
+        <h2>랜덤 숫자</h2>
+        <div class="random">
+            <p>0</p>
+            <button>랜덤수</button>
+        </div>
+    </article>
+
+    <script>
+        let rnd = Math.random() * 10;      // Math.random() : 랜덤 숫자 생성
+        console.log(rnd);
+        console.log(Math.floor(rnd));      // Math.floor() : 소수점 아래 값 쳐냄(1.4298 -> 1)
+        console.log(Math.ceil(rnd));       // Math.ceil() : 소수점 아래 값 올림(1.4298 -> 2)
+        console.log(Math.round(rnd));      // Math.round() : 소수점 아래 값 반올림(1.4298 -> 1)
+        console.log(rnd.toFixed(2));       // 변수.toFixed(n) : 소수점 아래 값 n번째 자리까지만 나타냄, n+1번째 반올림(n = 2 : 1.4298 -> 1.43)
+
+        const el_randomText = document.querySelector('.random p');
+        const el_randomBtn = document.querySelector('.random button');
+
+        let funcRandom = function () {
+            let num = Math.ceil(Math.random() * 46);
+            el_randomText.innerText = num;
+        };
+
+        el_randomBtn.addEventListener('click', funcRandom);
+    </script>
+
+    <!-- ========== 랜덤 배너 ========== -->
+    <article>
+        <h2>랜덤 배너</h2>
+        <div class="random-img">
+            <img src="./image/img_main-portfolio6.jpg" width="300">
+        </div>
+    </article>
+
+    <script>
+        const el_randomImg = document.querySelector('.random-img');
+        let imageArr = [
+            './image/img_main-portfolio6.jpg',
+            './image/img_main-portfolio5.jpg',
+            './image/img_main-portfolio4.jpg',
+            './image/img_main-portfolio3.jpg',
+            './image/img_main-portfolio2.jpg',
+            './image/img_main-portfolio1.jpg'
+        ];
+
+        let num2 = Math.floor(Math.random() * imageArr.length);                     // 배열.length : 배열의 갯수
+        el_randomImg.innerHTML = `<img src="${imageArr[num2]}" width="300">`;
+    </script>
+
+    <!-- ========== 추첨 ========== -->
+    <article>
+        <h2>추첨</h2>
+        <div class="name">이름</div>
+    </article>
+
+    <script>
+        const el_name = document.querySelector('.name');
+        let className = ['태현', '현주', '윤서', '채빈', '혜원', '예빈', '소영', '나영', '영재', '성경'];
+        let funRndName = function () {
+            let rndIdx = Math.floor(Math.random() * className.length);
+            return className[rndIdx];
+        };
+
+        el_name.innerText = `당첨 2인(${funRndName()}, ${funRndName()}) 축하드립니다!`;
+
+        console.log(className.slice(0, 3));         // 배열.slice(0, 3) : index값으로 0번부터 3번앞까지 끊어줌(0, 1, 2)
+    </script>
+
+    <!-- ========== 랜덤 색상 ========== -->
+    <article>
+        <h2>랜덤 색상</h2>
+        <div class="color">
+            <button>랜덤 색상</button>
+        </div>
+    </article>
+
+    <script>
+        const el_color = document.querySelector('.color');
+        const el_colorBtn = document.querySelector('.color button');
+
+        let funColor = function () {
+            return Math.floor(Math.random() * 255);
+        };
+
+        el_colorBtn.addEventListener('click', function () {
+            el_color.style.background = `rgb(${funColor()}, ${funColor()}, ${funColor()})`;
+        })
+    </script>
+
+    <!-- ========== 랜덤 색상 ========== -->
+    <article>
+        <h2>가위 바위 보</h2>
+        <div class="game">
+            <img src="./image/ic_1.png" alt="">
+            <p>결과</p>
+
+            <button><img src="./image/ic_2.png" alt="가위"></button>
+            <button><img src="./image/ic_1.png" alt="바위"></button>
+            <button><img src="./image/ic_3.png" alt="보"></button>
+        </div>
+
+        <style>
+            .active {
+                background-color: yellow;
+                color: white;
+            }
+
+            .game>button {
+                width: 90px;
+            }
+
+            .game>button>img {
+                width: 100%;
+            }
+        </style>
+    </article>
+
+    <script>
+        const el_game = document.querySelector('.game');
+        const el_gameIcon = document.querySelector('.game img');
+        const el_gameBtn = document.querySelectorAll('.game button');
+        const el_gameResult = document.querySelector('.game p');
+
+        let gameNum = 0;
+        let imgArr = ['./image/ic_2.png', './image/ic_1.png', './image/ic_3.png'];
+
+        let loop = setInterval(function () {            // setInterval(function () {}, 500) : 0.5초마다 function실행
+            // gameNum++;
+            // if (gameNum >= 3) gameNum = 0;
+            gameNum = Math.floor(Math.random() * 3);
+            el_gameIcon.setAttribute('src', imgArr[gameNum]);
+        }, 100);
+
+
+        el_gameBtn.forEach(function (btn, i) {
+            btn.addEventListener('click', function () {
+                btn.classList.add('active');
+
+                clearInterval(loop);
+                console.log(gameNum == i);
+
+                let msg;
+                if (gameNum == i) {
+                    msg = '비겼습니다.';
+                }
+                else if (gameNum == 0 && i == 1) {
+                    msg = '이겼습니다.';
+                }
+                else if (gameNum == 1 && i == 2) {
+                    msg = '이겼습니다.';
+                }
+                else if (gameNum == 2 && i == 0) {
+                    msg = '이겼습니다.';
+                }
+                else {
+                    msg = '졌습니다.';
+                }
+                el_gameResult.innerText = msg;
+            })
+        });
+    </script>
+
+    <!-- ========== 숫자 맞추기 게임 ========== -->
+    <article>
+        <h2>숫자 맞추기 게임</h2>
+        <div class="updown">
+            <p>
+                <span>컴퓨터가 숫자 발생</span><br>
+                <b>UP / DOWN / Clear!</b>
+            </p>
+            <button>1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>4</button>
+            <button>5</button>
+            <button>6</button>
+            <button>7</button>
+            <button>8</button>
+            <button>9</button>
+            <button>10</button>
+        </div>
+    </article>
+
+    <script>
+        const el_updownNum = document.querySelector('.updown span');
+        const el_updownMsg = document.querySelector('.updown b');
+        const el_updownBtn = document.querySelectorAll('.updown button');
+
+        let rndNum = Math.ceil(Math.random() * 10);
+
+        el_updownBtn.forEach(function (btn, i) {
+            btn.addEventListener('click', function () {
+                el_updownNum.innerText = rndNum;
+                el_updownNum.style.color = 'rgba(0, 0, 0, 0)';
+                let msg;
+
+                if (rndNum == i + 1) {
+                    msg = 'Clear!';
+                    el_updownNum.style.color = 'white';
+                }
+                else if (rndNum > i + 1) {
+                    msg = 'UP';
+                }
+                else {
+                    msg = 'DOWN';
+                }
+
+                el_updownMsg.innerText = msg;
+            });
+        });
+
+        /*
+        el_updownBtn.forEach(function (btn, i) {
+            btn.addEventListener('click', function () {
+                let userNum = Number(btn.innerText);            // Number(문자) : 문자형인 정보를 숫자로 변경해줌
+                el_updownNum.innerText = rndNum;
+                el_updownNum.style.color = 'rgba(0, 0, 0, 0)';
+                let msg;
+
+                if (rndNum == userNum) {
+                    msg = 'Clear!';
+                    el_updownNum.style.color = 'white';
+                }
+                else if (rndNum > userNum) {
+                    msg = 'UP';
+                }
+                else {
+                    msg = 'DOWN';
+                }
+
+                el_updownMsg.innerText = msg;
+            });
+        });
+         */
+    </script>
+
+    <!-- ========== 구구단 ========== -->
+    <article>
+        <h2>구구단</h2>
+        <div class="gugu">
+            <div>결과</div>
+
+            <button>2</button>
+            <button>3</button>
+            <button>4</button>
+            <button>5</button>
+            <button>6</button>
+            <button>7</button>
+            <button>8</button>
+            <button>9</button>
+        </div>
+    </article>
+
+    <script>
+        const el_guguBtn = document.querySelectorAll('.gugu button');
+        const el_guguResult = document.querySelector('.gugu div');
+
+
+        let funGugu = function (guguNum) {
+            el_guguResult.innerText = '';
+
+            for (let i = 1; i <= 9; i++) {
+                el_guguResult.innerHTML += `${guguNum} x ${i} = ${guguNum * i}<br>`;
+            }
+        };
+
+        el_guguBtn.forEach(function (btn, idx) {
+            btn.addEventListener('click', function () {
+                funGugu(Number(btn.innerText));
+            })
+        });
+    </script>
+
+    <!-- ========== 더하기 게임 ========== -->
+    <article>
+        <h2>더하기 게임</h2>
+        <div class="plus">
+            <p>8 + 4 = ?</p>
+            <p></p>
+
+            <div>
+                <button>4</button>
+                <button>12</button>
+                <button>4</button>
+            </div>
+        </div>
+    </article>
+
+    <script>
+        const el_plusQue = document.querySelectorAll('.plus p');
+        const el_plusBtn = document.querySelectorAll('.plus button');
+
+        /* 문제 랜덤 숫자 */
+        let qNum1 = Math.ceil(Math.random() * 10);
+        let qNum2 = Math.ceil(Math.random() * 10);
+
+        /* 문제 출력 */
+        el_plusQue[0].innerText = `${qNum1} + ${qNum2} = ?`;
+
+        /* 정답 */
+        let correctAnswer = qNum1 + qNum2;
+
+        /* 객관식 버튼에 들어갈 숫자(정답포함) */
+        let ansNum = new Set();     // new Set() : 중복된 값이 들어가지 않는 배열같은 공간 할당
+        ansNum.add(correctAnswer);
+
+        for (let i = 0; i < 10; i++) {
+            if (ansNum.size == 3) break;
+            ansNum.add(Math.ceil(Math.random() * 10));
+        }
+
+        // ...변수 : 안에 있는 값만 뽑아냄 ([...변수] : 따라서 배열로 만들어 준게 됨)
+        let answer = [...ansNum].sort(function (a, b) {     // .sort() : 정렬 [ return a - b : 내림차순 | return a - b : 오름차순 ]
+            return Math.random() - 0.5;                     // return Math.random() - 0.5 : 무작위순 정렬
+        });
+
+        console.log(ansNum);        // ex) set(3) {8, 9 ,2}
+        console.log(answer);        // ex) (3) {8, 9, 2}
+        console.log(...answer);     // ex) 8 9 2
+
+        
+
+        el_plusBtn.forEach(function (btn, idx) {
+            btn.innerText = answer[idx];
+            btn.addEventListener('click', function () {
+                let user = btn.innerText;
+                let msg;
+
+                if (user == correctAnswer) {
+                    msg = '정답';
+                } else {
+                    msg = '오답';
+                }
+
+                el_plusQue[1].innerText = msg;
+            });
+        })
+
+
+    </script>
+</body>
+
+</html>

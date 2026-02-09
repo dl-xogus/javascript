@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <article>
+        <h2>selector(선택자)</h2>
+        <ul class="el">
+            <li>document.querySelector()</li>
+            <li>document.querySelectorAll()</li>
+        </ul>
+    </article>
+
+    <article>
+        <h2>내용 변경(Text / HTML)</h2>
+        <ul class="text-html">
+            <li>선택자.innerText = '변경할 문자';</li>
+            <li>선택자.innerHTML = '<b>변경할 문자</b>';</li>
+        </ul>
+    </article>
+
+    <article>
+        <h2>스타일 변경</h2>
+        <ul class="style">
+            <li>선택자.style.color = 'red';</li>
+            <li>선택자.style = 'color: blue; font-weight: bold';</li>
+            <li>선택자.classList.add('클래스명');</li>
+            <li class="active">선택자.classList.remove('클래스명');</li>
+            <li>선택자.classList.toggle('클래스명');</li>
+        </ul>
+        <style>
+            li {transition: 0.5s;}
+            .active {margin-left: 200px;}
+        </style>
+    </article>
+
+    <article>
+        <h2>속성(Attribute) 제어</h2>
+        <ul class="attribute">
+            <li class="abc">선택자.getAttribute('속성명');</li>
+            <li class="abc">선택자.removeAttibute('속성명');</li>
+            <li class="abc">선택자.setAttibute('속성명', '수정할값');</li>
+        </ul>
+    </article>
+
+    <script>
+        // script에서 특수기호는 $, _만 사용 (클래스 이름은 - 써도 됨)
+        
+        /* ========== 선택자 ========== */
+        let el = document.querySelector('.el > li:nth-of-type(2)');         // .el > li 라고하면 li들 전체가 아니라 첫번째 li가 선택 됨
+        let elAll = document.querySelectorAll('.el > li');
+
+        // let elClass = document.getElementsByClassName('el');
+        // let elId = document.getElementsById('el');
+        // let elTag = document.getElementsByTagName('li');
+
+        console.log(elAll);
+        
+        /* ========== 내용변경 ========== */
+        const el_textHtml = document.querySelectorAll('.text-html > li');        // 태그를 변경할 일이 거의 없기 때문에 const로 선언
+        
+        el_textHtml[0].innerText = '<b>변경할 내용</b><hr>';        // text 그 자체로 인식
+        el_textHtml[1].innerHTML = '<b>변경할 내용</b><hr>';        // html에 작성한 것과 같이 태그 인식
+        
+        /* ========== 스타일 변경 ========== */
+        const el_style = document.querySelectorAll('.style > li');
+
+        el_style[0].style.color = 'red';
+        el_style[1].style = 'color: blue; font-weight: bold';
+
+        el_style[2].classList.add('active');            // css에 미리 .active {}를 설정해놓고 active가 추가 됐을 때 동작을 넣어줄수 있음
+        el_style[3].classList.remove('active');
+        
+        // active를 갖고 있지 않다면 넣고 갖고 있다면 뺌 (말 그대로 토글)
+        el_style[4].classList.toggle('active');
+        el_style[4].classList.toggle('active');
+        
+        /* ========== 속성 ========== */
+        const el_attribute = document.querySelectorAll('.attribute > li');
+
+        const el_getAttr = el_attribute[0].getAttribute('class');       // el_attribute[0]의 속성값(class)을 가져와 el_getAttr에 저장
+        console.log(el_getAttr === 'abc');
+        
+        el_attribute[1].removeAttribute('class');
+        el_attribute[2].setAttribute('class', 'active');                // el_attribute[0]의 속성값(class)을 active로 수정
+
+        
+        const el_event = document.querySelectorAll('li');
+
+        /* forEach는 el_event의 총 태그(li) 갯수(11개) 만큼 function반복 실행 (반복문) */
+        el_event.forEach(function(el, i) {          // function(element, index)
+            /*
+            el.onclick = function() {
+                alert(i);
+            }
+
+            // onclick은 두번 넣어도 윗 명령을 덮어버려서 한번만 발생
+            el.onclick = function() {
+                alert(i);
+            }
+            */
+
+            /* addEventListener는 두번 발생이 가능함 */
+            //                 ('이벤트 명', 이벤트가 발생 했을 때 처리할 function)
+            el.addEventListener('click', function() {
+                alert(i);
+            })
+        })/* for문과 다르게 몇번 반복해야할지 몰라도 사용할 수 있어 자주 사용함 */
+
+    </script>
+</body>
+</html>

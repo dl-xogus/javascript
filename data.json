@@ -1,0 +1,14 @@
+[
+    {
+        "photo": "./image/img_main-portfolio6.jpg",
+        "title": "이미지1"
+    },
+    {
+        "photo": "./image/img_main-portfolio5.jpg",
+        "title": "이미지2"
+    },
+    {
+        "photo": "./image/img_main-portfolio4.jpg",
+        "title": "이미지3"
+    }
+]
