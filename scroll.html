@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: white;
+            height: 5000px;
+        }
+
+        .ex1 {
+            position: fixed;
+            left: 0;
+            top: 0;
+        }
+
+        header {
+            background-color: black;
+            padding: 10px 0;
+            text-align: center;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            transform: translateY(-100%);
+            transition: 0.5s;
+            z-index: 9999;
+        }
+
+        header.active {
+            transform: translateY(0);
+        }
+
+        header a {
+            color: white;
+            padding: 0 20px;
+        }
+
+        section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+        }
+
+        section:nth-of-type(even) {
+            /* [ odd : 홀수 | even : 짝수 ] */
+            background-color: gray;
+        }
+
+        .ani {
+            margin: 300px;
+            opacity: 0;
+            transform: translateY(50%);
+            transition: 1s;
+        }
+
+        .ani.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .observer img {
+            width: 500px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="active">
+        <nav>
+            <a href="#">menu 01</a>
+            <a href="#">menu 02</a>
+            <a href="#">menu 03</a>
+        </nav>
+    </header>
+
+    <img class="ex1" src="./image/img_main-portfolio6.jpg" alt="" width="200">
+
+    <main>
+        <section>CONTENTS 01</section>
+        <section>CONTENTS 02</section>
+        <section>CONTENTS 03</section>
+
+        <div class="observer">
+            <p class="ani"><img src="./image/img_main-portfolio5.jpg" alt=""></p>
+            <p class="ani"><img src="./image/img_main-portfolio4.jpg" alt=""></p>
+            <p class="ani"><img src="./image/img_main-portfolio3.jpg" alt=""></p>
+        </div>
+    </main>
+
+    <script>
+        // window.scrollY : 현재 스크롤의 위치값
+
+        let pos = { y: 0, dy: 0, status: true };
+
+        window.addEventListener('scroll', function () {
+            /* scroll 값에 따라 이미지 크기 제어 */
+            const el_img = document.querySelector('.ex1');
+
+            if (window.scrollY < 500) {
+                el_img.style.width = window.scrollY + 'px';
+            }
+
+            /* scroll 방향 값 구하는 법 */
+            pos.y = window.scrollY;
+            pos.status = pos.y > pos.dy ? 'down' : 'up';
+            pos.dy = pos.y;
+
+            /* 헤더 보이거나 숨김(스크롤 방향) */
+            const el_header = document.querySelector('header');
+
+            if (pos.status == 'down') {
+                el_header.classList.remove('active');
+            } else {
+                el_header.classList.add('active');
+            }
+
+            /* scrollIntoView() 컨텐츠 위치로 이동 */
+            const el_menu = document.querySelectorAll('header a');
+            const el_content = document.querySelectorAll('section');
+
+            el_menu.forEach(function (menu, i) {
+                menu.addEventListener('click', function (e) {
+                    e.preventDefault();             // 변수.preventDefault() : 브라우저가 원래 하려고 하던 기본 동작을 막는 함수
+                    el_content[i].scrollIntoView({ behavior: 'smooth' });      // behavior:'smooth' : 스크롤의 이동을 스무스하게 만들어 줌
+                });
+            });
+
+        });
+
+        /* IntersectionObserver() : 스크롤 이벤트 없이 "보였는지 / 안 보였는지"를 자동으로 감지해주는 API (감시자) */
+        const el_photo = document.querySelectorAll('.ani');
+        /*
+            const observer = new IntersectionObserver(callback, options);
+            └ callback : 요소가 보이는 상태가 바뀔 때 자동 실행되는 함수
+            └ options(선택) : 언제 "보였다"고 판단할지 설정
+        */
+        let observer = new IntersectionObserver(function (entries) {    // 여기서 callback함수의 매개변수는 관찰 중인 요소들의 상태 정보가 담긴 배열 
+
+            entries.forEach(function (entry, i) {
+                if (entries[i].isIntersecting) {                        // 변수.isIntersecting : 화면에 보이는지 여부 (true / false)
+                    entry.target.classList.add('active');               // 변수.target : 관찰 중인 실제 요소
+                }
+            });
+
+        }, { threshold: 0.5 });             // {threshold:0.5} : 얼마나 보여야 callback 실행할지
+
+        el_photo.forEach(function(target, i){
+            observer.observe(target);       // 함수 호출처럼 감시 시작하라고 명령하는 매서드 호출
+        });
+    </script>
+</body>
+
+</html>
