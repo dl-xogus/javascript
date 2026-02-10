@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: white;
+        }
+
+        article {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ========== ex1 ========== -->
+    <article>
+        <h2>클래스 추가</h2>
+        <div class="ex1">
+            <p>팝업창</p>
+            <button>보이기</button>
+        </div>
+    </article>
+
+    <style>
+        .ex1 p {
+            width: 400px;
+            height: 400px;
+            background-color: darkred;
+            border: 1px solid white;
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -100%);
+            display: none;
+        }
+
+        .ex1 p.active {
+            display: block;
+        }
+    </style>
+
+    <script>
+        const el_popup = document.querySelector('.ex1 p');
+        const el_btn = document.querySelector('.ex1 button');
+
+        el_btn.addEventListener('click', function () {
+            el_popup.classList.toggle('active');
+        });
+    </script>
+
+    <!-- ========== ex2 ========== -->
+    <article>
+        <h2>클래스 추가</h2>
+        <div class="ex2">
+            <ul>
+                <li>
+                    <p>질문</p>
+                    <div>답변</div>
+                </li>
+
+                <li>
+                    <p>질문</p>
+                    <div>답변</div>
+                </li>
+
+                <li>
+                    <p>질문</p>
+                    <div>답변</div>
+                </li>
+            </ul>
+        </div>
+    </article>
+
+    <style>
+        .ex2 div {
+            background-color: darkred;
+            padding: 30px;
+            display: none;
+        }
+
+        .ex2 li.active div {
+            display: block;
+        }
+    </style>
+
+    <script>
+        const el_ex2Li = document.querySelectorAll('.ex2 li');
+
+        el_ex2Li.forEach(function (li, i) {
+            li.addEventListener('click', function () {
+                let contains = li.classList.contains('active');
+
+                el_ex2Li.forEach(function (list, j) {
+                    list.classList.remove('active');
+                });
+
+                if (contains == 0) {
+                    li.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+    <!-- ========== ex3 ========== -->
+    <article>
+        <h2>tab (클래스 add/remove)</h2>
+        <div class="ex3">
+            <p>
+                <button class="active">01</button>
+                <button>02</button>
+                <button>03</button>
+            </p>
+            <div>
+                <p class="active">내용 1</p>
+                <p>내용 2</p>
+                <p>내용 3</p>
+            </div>
+        </div>
+    </article>
+
+    <style>
+        .ex3 button.active {
+            background-color: darkred;
+            color: white;
+        }
+        .ex3 div p {
+            display: none;
+        }
+        .ex3 div p.active {
+            display: block;
+        }
+    </style>
+
+    <script>
+        const el_ex3Btn = document.querySelectorAll('.ex3 button');
+        const el_ex3Txt = document.querySelectorAll('.ex3 div p');
+
+        el_ex3Btn.forEach(function (btn, i) {
+            btn.addEventListener('click', function () {
+
+                el_ex3Txt.forEach(function (t, j) {
+                    t.classList.remove('active');
+                    el_ex3Btn[j].classList.remove('active');
+                });
+                
+                el_ex3Txt[i].classList.add('active');
+                btn.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
