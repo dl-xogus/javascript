@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: #1A1A1A;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓ -->
+    <!-- ┃                      ex1                     ┃ -->
+    <!-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛ -->
+    <article>
+        <h2>form - value값 활용</h2>
+        <div class="ex1">
+            <form action=""> <!-- form태그를 쓰지않으면 엔터키가 안먹음 (저장 버튼을 눌러야지만 됨) -->
+                <input type="text" name="name">
+                <input type="submit" value="저장">
+            </form>
+            <ul>
+                <!-- <li>홍길동</li> -->
+            </ul>
+        </div>
+    </article>
+
+    <script>
+        const el_ex1Input = document.querySelectorAll('.ex1 input');
+        const el_ex1Ul = document.querySelector('.ex1 ul');
+
+        el_ex1Input[1].addEventListener('click', function (e) {
+            e.preventDefault();     // form태그의 action이 작동하지 못하게 막음
+
+            // el_ex1Input[0].value : 사용자가 입력한 값
+            el_ex1Ul.innerHTML += `<li>${el_ex1Input[0].value}</li>`;
+            el_ex1Input[0].value = '';
+        });
+    </script>
+
+    <!-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓ -->
+    <!-- ┃                      ex2                     ┃ -->
+    <!-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛ -->
+    <article>
+        <h2>form - value값 활용</h2>
+        <div class="ex2">
+            <form action="">
+                <input type="text" name="name">
+                <input type="email" name="email">
+                <input type="submit" value="저장">
+            </form>
+            <ul>
+                <!-- <li>홍길동</li> -->
+            </ul>
+        </div>
+    </article>
+
+    <script>
+        const el_ex2Input = document.querySelectorAll('.ex2 input');
+        const el_ex2Form = document.querySelector('.ex2 form');
+        const el_ex2Ul = document.querySelector('.ex2 ul');
+
+        let data = JSON.parse(localStorage.data);   // JSON.parse(로컬문자데이터) 문자데이터인 localStorage.data를 인식가능하게 해줌
+
+        /* ===== 저장 함수 ===== */
+        let saveFun = function () {
+            let formdata = new FormData(el_ex2Form);    // new FormData(form선택자) : form데이터를 가져옴
+            // formdata.get('name');   // 개별값 추출하는 방법
+
+            // form안에 값을 object타입으로 추출
+            let obj = Object.fromEntries(formdata);     
+            data.push(obj);         // object를 배열에 저장
+
+            // 로컬스토리지에 저장 (브라우저의 Application/Local storage에 저장됨) (새로고참을 해도 사라지지 않음)
+            localStorage.data = JSON.stringify(data);       // JSON.stringify(변수) : json파일에 문자로 저장
+        };
+
+        /* ===== 출력 함수 ===== */
+        let printFun = function () {
+            el_ex2Ul.innerHTML = ``;    // 중복된 내용이 나오지 않게 비워줌
+            data.forEach(function (obj, i) {
+                el_ex2Ul.innerHTML += `<li>${obj.name}(${obj.email})</li>`;
+            });
+            el_ex2Form.reset();     // input창 비워줌
+        };
+        
+        /* ===== 이벤트 ===== */
+        el_ex2Input[2].addEventListener('click', function (e) {     // function의 매개변수 e는 이벤트에 대한 정보를 갖고있음
+            e.preventDefault();
+            
+            if (el_ex2Input[0].value !== '' && el_ex2Input[1].value !== '') {
+                // 저장
+                saveFun();
+                
+                //화면에 출력
+                printFun();
+            };
+        });
+
+        /* 초기값 */
+        printFun();
+    </script>
+    <!-- 
+        WEB STORAGE
+            1. 영구저장소 (LocalStorage) : 브라이저를 종료해도 데이터는 보관
+            2. 임시저장소 (SessionStorage) : 브라우저가 종료되면 데이터도 같이 지워짐
+            3. 쿠키 (Cookie) : 개수와 용량이 제한되어있음 / 최대 쿠키 수 : 20개, 최대 쿠키 크기 : 4KB
+    -->
+
+    <!-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓ -->
+    <!-- ┃                      ex3                     ┃ -->
+    <!-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛ -->
+    <article>
+        <h2>form - select</h2>
+        <div class="ex3">
+            <form>
+                <select name="" id="">
+                    <option value="https://www.naver.com">네이버</option>
+                    <option value="https://www.kakao.com">카카오</option>
+                    <option value="https://www.google.com">구글</option>
+                </select>
+            </form>
+        </div>
+    </article>
+
+    <script>
+        const el_ex3Select = document.querySelector('.ex3 select');
+
+        el_ex3Select.addEventListener('change', function () {       // 'change' : 값이 변경되면 실행
+            window.location.href = el_ex3Select.value;      // window.location.href : 브라우저의 주소창
+        });
+    </script>
+
+    <!-- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓ -->
+    <!-- ┃                      ex4                     ┃ -->
+    <!-- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛ -->
+    <article>
+        <h2>form - 패스워드 보기</h2>
+        <div class="ex4">
+            <input type="password" name="pw">
+            <button>패스워드 보기</button>
+        </div>
+    </article>
+
+    <script>
+        const el_ex4Input = document.querySelector('.ex4 input');
+        const el_ex4Btn = document.querySelector('.ex4 button');
+
+        let toggle = true;
+
+        el_ex4Btn.addEventListener('click', function () {
+            let type = toggle ? 'text' : 'password';
+            el_ex4Input.setAttribute('type', type);
+            toggle = !toggle;       // 반대 값으로 바꿔줌 (toggle이 가능하게)
+        });
+    </script>
+</body>
+
+</html>

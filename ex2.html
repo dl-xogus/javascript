@@ -22,7 +22,9 @@
 </head>
 
 <body>
-    <!-- ========== ex1 ========== -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!--                       ex1                      -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
     <article>
         <h2>클래스 추가</h2>
         <div class="ex1">
@@ -58,7 +60,9 @@
         });
     </script>
 
-    <!-- ========== ex2 ========== -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!--                       ex2                      -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
     <article>
         <h2>클래스 추가</h2>
         <div class="ex2">
@@ -111,7 +115,9 @@
         });
     </script>
 
-    <!-- ========== ex3 ========== -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!--                       ex3                      -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
     <article>
         <h2>tab (클래스 add/remove)</h2>
         <div class="ex3">
@@ -133,9 +139,11 @@
             background-color: darkred;
             color: white;
         }
+
         .ex3 div p {
             display: none;
         }
+
         .ex3 div p.active {
             display: block;
         }
@@ -148,14 +156,243 @@
         el_ex3Btn.forEach(function (btn, i) {
             btn.addEventListener('click', function () {
 
-                el_ex3Txt.forEach(function (t, j) {
-                    t.classList.remove('active');
+                el_ex3Txt.forEach(function (txt, j) {
+                    txt.classList.remove('active');
                     el_ex3Btn[j].classList.remove('active');
                 });
-                
+
                 el_ex3Txt[i].classList.add('active');
                 btn.classList.add('active');
             });
+        });
+    </script>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!--                       ex4                      -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <article>
+        <h2>감소/증감</h2>
+        <div class="like">
+            <span>0</span>
+            <button>♥ 좋아요</button>
+        </div>
+    </article>
+
+    <script>
+        const el_likeCount = document.querySelector('.like span');
+        const el_likeBtn = document.querySelector('.like button');
+        let num = 0;
+
+        el_likeBtn.addEventListener('click', function () {
+            el_likeCount.innerText = ++num;
+        }); 
+    </script>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!--                       ex5                      -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <article>
+        <h2>출력</h2>
+        <div class="ex5">
+            <p>
+                <!-- 
+                    <span>내용 1</span>
+                    <span>내용 2</span>
+                    <span>내용 3</span> 
+                -->
+            </p>
+            <button>출력</button>
+        </div>
+    </article>
+
+    <script>
+        const el_ex5Btn = document.querySelector('.ex5 button');
+        const el_ex5Txt = document.querySelector('.ex5 p');
+        let ex5Num = 0;
+
+        el_ex5Btn.addEventListener('click', function () {
+            el_ex5Txt.innerHTML += `<span>내용 ${++ex5Num}</span>`;
+        });
+    </script>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!--                       ex6                      -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <article>
+        <h2>출력</h2>
+        <div class="ex6">
+            <p>
+
+            </p>
+            <button>출력</button>
+        </div>
+    </article>
+
+    <script>
+        const el_ex6Btn = document.querySelector('.ex6 button');
+        const el_ex6P = document.querySelector('.ex6 p');
+
+        let photos = [
+            '../image/img_main-portfolio6.jpg',
+            '../image/img_main-portfolio5.jpg',
+            '../image/img_main-portfolio4.jpg',
+            '../image/img_main-portfolio3.jpg',
+            '../image/img_main-portfolio2.jpg',
+            '../image/img_main-portfolio1.jpg'
+        ];
+
+        el_ex6Btn.addEventListener('click', function () {
+            let rnd = Math.floor(Math.random() * 6);
+            el_ex6P.innerHTML = `<img src="${photos[rnd]}" width="200">`;
+        });
+    </script>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!--                       ex7                      -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <article>
+        <h2>출력</h2>
+        <div class="ex7">
+            <p>
+                <img src="../image/img_main-portfolio6.jpg" width="200">
+            </p>
+            <div>
+                <button>1</button>
+                <button>2</button>
+                <button>3</button>
+            </div>
+        </div>
+    </article>
+
+    <script>
+        const el_ex7Img = document.querySelector('.ex7 img');
+        const el_ex7Btn = document.querySelectorAll('.ex7 button');
+
+        let banners = [
+            "../image/img_main-portfolio6.jpg",
+            "../image/img_main-portfolio5.jpg",
+            "../image/img_main-portfolio4.jpg"
+        ];
+
+        el_ex7Btn.forEach(function (btn, i) {
+            btn.addEventListener('click', function () {
+                el_ex7Img.setAttribute('src', banners[i]);      // innerHTML로 img태그를 추가하지않고 이미있는 img태그의 src속성값을 직접 변경해줌
+                alert(`총 ${banners.length}개`);
+            });
+        });
+    </script>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!--                       ex8                      -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <article>
+        <h2>출력</h2>
+        <div class="ex8">
+            <p>
+                <img src="../image/img_main-portfolio6.jpg" width="200">
+                <img src="../image/img_main-portfolio5.jpg" width="200">
+                <img src="../image/img_main-portfolio4.jpg" width="200">
+            </p>
+            <div>
+                <!-- <button>1</button>
+                <button>2</button>
+                <button>3</button> -->
+            </div>
+        </div>
+    </article>
+
+    <script>
+        const el_ex8Img = document.querySelectorAll('.ex8 img');
+        const el_ex8Btn = document.querySelector('.ex8 div');
+
+        el_ex8Img.forEach(function (img, i) {
+            el_ex8Btn.innerHTML += `<button>${i + 1}</button>`;
+        });
+    </script>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!--                       ex9                      -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <article>
+        <h2>스크롤 발생</h2>
+        <div class="ex9">
+            window.scrollY값을 찍어주세요.
+        </div>
+    </article>
+
+    <script>
+        const el_ex9 = document.querySelector('.ex9');
+
+        let domHeight = document.documentElement.scrollHeight;          // 총 스크롤 길이
+
+        window.addEventListener('scroll', function () {
+            let h = window.scrollY + window.innerHeight;                // 내 스크롤 위치
+            el_ex9.innerText = domHeight == h ? '바닥' : '더 내려';
+        });
+    </script>
+
+    <script>
+        window.addEventListener('load', function () {
+
+            const el_article = document.querySelectorAll('article');
+
+            el_article.forEach(function (target, i) {
+                target.style = 'opacity: 0; transform: translateY(20%);';
+            });
+
+            let observer = new IntersectionObserver(function (t) {
+
+                t.forEach(function (entry, i) {     // t는 화면에 보이는 article만 잡기때문에 i는 0, 1밖에 안나옴 (2개만 잡힘 화면에) 
+
+                    if (entry.isIntersecting) {
+                        entry.target.style = 'transition: 1s; opacity: 1; transform: translateY(0);';   // 따라서 화면에 잡힌 entry의 target(article)의 스타일을 변경해야함
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            el_article.forEach(function (entry, i) {
+                observer.observe(entry);
+            });
+        });
+
+    </script>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!--                       ex10                     -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section class="ex10">
+        <p><img src="../image/img_main-portfolio6.jpg"></p>
+        <p><img src="../image/img_main-portfolio5.jpg"></p>
+        <p><img src="../image/img_main-portfolio4.jpg"></p>
+        <p><img src="../image/img_main-portfolio3.jpg"></p>
+    </section>
+
+    <style>
+        .ex10 p {
+            opacity: 0;
+            transform: translateY(20%);
+        }
+
+        .ex10 p.active {
+            opacity: 1;
+            transform: translateY(0%);
+            transition: 1s;
+        }
+    </style>
+
+    <script>
+        const el_ex10Img = document.querySelectorAll('.ex10 p');
+
+        let observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry, i) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.5 });
+
+        el_ex10Img.forEach(function (entry, i) {
+            observer.observe(entry);
         });
     </script>
 </body>
